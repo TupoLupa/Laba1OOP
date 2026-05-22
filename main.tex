@@ -1,0 +1,214 @@
+\documentclass[oneside,a4paper,14pt]{extarticle}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[left=2.5cm,right=1.5cm,top=2cm,bottom=2cm]{geometry} 
+\DeclareCaptionLabelSeparator*{emdash}{~--- }             % (ГОСТ 2.105, 4.3.1)
+\captionsetup[figure]{labelsep=emdash,font=onehalfspacing,position=bottom}
+\renewcommand\baselinestretch{1.33}\normalsize
+\setlength{\parindent}{5ex}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+%%размеркегляузаголоковразделов 
+\usepackage{titlesec} 
+\titleformat{\section}
+{\normalsize\bfseries} 
+{\thesection} {1em}{} 
+\titleformat{\subsection}
+{\normalsize\bfseries}
+{\thesubsection} {1em}{} 
+\titleformat{\subsubsection}
+{\normalsize\bfseries}
+{\thesubsection} {1em}{}
+
+\renewcommand\baselinestretch{1.33}\normalsize % межстрочный интервал
+\setlength{\parindent}{1.25cm}
+\usepackage{indentfirst}
+
+
+\begin{document}
+   \newpage\thispagestyle{empty}
+    \begin{center}
+        МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ\\
+            РОССИЙСКОЙ ФЕДЕРАЦИИ
+            ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ
+            ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ\\ ВЫСШЕГО ОБРАЗОВАНИЯ\\
+            «ВЯТСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ»\\
+            Институт математики и информационных систем\\
+            Факультет автоматики и вычислительной техники\\
+            Кафедра электронных вычислительных машин
+    \end{center}
+    \vspace{20mm}
+    
+    \begin{center}
+        Отчёт по лабораторной работе №1\\
+        по дисциплине\\
+        <<Технологии Web-программирования>>\\
+        <<Инкапсуляция, наследование и полиморфизм>>
+
+    \end{center}
+    \vspace{48mm}
+    
+    Выполнил студент гр. ИВТб-2307-06-00 \hspace{10mm} \rule[-0,5mm]{25mm}{0.15mm}\,/Устюгов Д.С./
+    
+    
+    Проверил преподаватель \hfill  \rule[-0,5mm]{25mm}{0.15mm}\,/Шмакова Н.А./
+    
+    \vfill
+    \begin{center}
+        Киров\\
+        2026
+    \end{center}
+\newpage\thispagestyle{empty}
+
+\section*{Цель}
+Разработать приложение, демонстрирующее принципы инкапсуляции, наследования и полиморфизма на примере иерархии классов, описывающих модули умного дома.
+
+
+\section*{Задание}
+\begin{enumerate}
+    \item Выбрать и согласовать с преподавателем тему работы. (была выбрана тема "умный дом")
+    \item Создать иерархию классов, состоящую не менее чем из одного родительского и двух дочерних классов.
+    \item В каждом классе определить не менее двух членов данных, не менее двух собственных функций, а для дочерних — не менее двух унаследованных и двух перекрытых функций.
+    \item Разработать приложение, демонстрирующее принципы инкапсуляции, наследования и полиморфизма.
+\end{enumerate}
+
+\section*{Требования}
+\begin{enumerate}
+    \item Базовый класс абстрактный.
+    \item Классы наследники имеют не менее 3х конструкторов.
+    \item Доступ к полям класса через геттеры/сеттеры, а не напрямую.
+    \item Умение создавать экземпляры классов, складывать их в массивы/векторы и вызывать все реализованные методы.
+    \item Отчет содержит описание предметной области, описание классов и сигнатур полей, конструкторов, методов класса. Есть диаграмма классов.
+\end{enumerate}
+
+\section{Иерархия классов}
+Иерархия построена на основе одного родительского абстрактного класса и двух
+дочерних.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{1.png}
+    \caption{Диаграмма классов}
+    \label{fig:placeholder}
+\end{figure}
+
+\newpage
+\section{Ход работы}
+Ниже приведены полные сигнатуры полей, конструкторов и методов для
+каждого из разработанных классов системы управления умным домом.
+
+\subsection{Базовый класс SmartDevice}
+Определяет что должно делать любое умное устройство.
+\begin{itemize}
+    \item \textbf{Поля класса (private):}
+    \begin{itemize}
+        \item string name - имя устройства
+        \item bool isOn - состояние (вкл/выкл)
+    \end{itemize}
+    \item \textbf{Конструкторы (public):}
+    \begin{itemize}
+        \item SmartDevice() - конструктор по умолчанию
+        \item SmartDevice(string n) - конструктор с параметром
+        \item SmartDevice(const SmartDevice\& other) - конструктор копирования
+    \end{itemize}
+    \item \textbf{Методы класса (public):}
+    \begin{itemize}
+        \item virtual void printStatus() = 0 - чисто виртуальный (абстрактный)
+        \item virtual void action() = 0 - чисто виртуальный (абстрактный)
+        \item virtual void turnOn() - включить
+        \item virtual void turnOff() - выключить
+        \item void rename(string newName) - переименовать
+        \item string getName() const - геттер имени
+        \item bool getIsOn() const - геттер состояния
+        \item void setName(string newName) - сеттер имени
+        \item virtual ~SmartDevice() - виртуальный деструктор
+    \end{itemize}
+\end{itemize}
+
+\newpage
+\subsection{Дочерний класс SmartSocket}
+Описывает розетку для подключения в нее устройств.
+
+\begin{itemize}
+    \item \textbf{Поля класса (private):}
+    \begin{itemize}
+        \item double powerConsumption - потребляемая мощность (Вт)
+        \item string connectedDevice - подключенное устройство
+    \end{itemize}
+    \item \textbf{Конструкторы (public):}
+    \begin{itemize}
+        \item SmartSocket() - конструктор по умолчанию
+        \item SmartSocket(string n, double power, string device) - с параметрами
+        \item SmartSocket(const SmartSocket\& other) - конструктор копирования
+    \end{itemize}
+    \item \textbf{Методы класса (public):}
+    \begin{itemize}
+        \item void action() override - перекрытый: начать учёт электроэнергии
+        \item void printStatus() override - перекрытый: показать статус розетки
+        \item double getPower() const - геттер мощности
+        \item string getConnectedDevice() const - геттер подключенного устройства
+        \item void diagnose() - собственный: диагностика розетки
+        \item void resetEnergy() - собственный: сброс счётчика энергии
+    \end{itemize}
+\end{itemize}
+
+\newpage
+
+\subsection{Дочерний класс Thermostat}
+Описывает термостат для установки температуры в комнате.
+
+\begin{itemize}
+    \item \textbf{Поля класса (private):}
+    \begin{itemize}
+        \item double currentTemp - текущая температура
+        \item targetTemp - целевая температура
+    \end{itemize}
+    \item \textbf{Конструкторы (public):}
+    \begin{itemize}
+        \item Thermostat() - конструктор по умолчанию
+        \item Thermostat(string n, double curr, double target) - с параметрами
+        \item Thermostat(const Thermostat\& other) - конструктор копирования
+    \end{itemize}
+    \item \textbf{Методы класса (public):}
+    \begin{itemize}
+        \item void turnOff() override - перекрытый: выключение с сохранением настроек
+        \item void printStatus() override - перекрытый: показать статус термостата
+        \item double getPower() const - геттер мощности
+        \item void action() override - перекрытый: реализация действия
+        \item double getCurrentTemp() const - геттер текущей температуры
+
+        \item double getTargetTemp() const - геттер целевой температуры
+        \item void switchMode(string mode) - собственный: переключение режима
+        \item void boost() - собственный: режим быстрого нагрева
+    \end{itemize}
+\end{itemize}
+
+\newpage
+\section{Особенности реализации}
+\begin{itemize}
+    \item \textbf{Наследование:}
+    Публичное наследование: class SmartSocket : public SmartDevice
+    \item \textbf{Инкапсуляция:}
+    Все поля классов объявлены как private. Доступ к полям только через публичные методы.
+    \item \textbf{Полиморфизм:}
+    Создан массив указателей на базовый класс: SmartDevice* arr[6]. Вызов методов через arr[i]->method() вызывает правильную реализацию.
+    \item \textbf{Приведение типов:}
+    static\_cast<SmartSocket*>(arr[2]) - статическое приведение (без проверки). dynamic\_cast<SmartSocket*>(arr[i]) - динамическое приведение (с проверкой). dynamic\_cast возвращает nullptr если приведение невозможно. static\_cast опасен - может привести к неопределённому поведению
+\end{itemize}
+
+\newpage
+\section{Вывод}
+В ходе выполнения работы была реализована иерархия классов. Работа показала практическое применение объектно-ориентированного подхода для создания модульной, расширяемой и поддерживаемой системы "умных устройств". Практическое применение полиморфизма через массив
+указателей родительского типа продемонстрировало удобство и лаконичность
+кода при работе с разнородными объектами.
+
+\end{document}
